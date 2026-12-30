@@ -4,9 +4,9 @@
 
 from typing import NamedTuple
 
-from logHandler import log
 import tones
 import wx
+from logHandler import log
 
 MIN_FREQUENCY = 50
 MAX_FREQUENCY = 5000

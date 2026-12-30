@@ -2,16 +2,15 @@
 # Copyright (C) 2022-2026 Beka Gozalishvili
 # Released under GPL 2
 
-import comtypes
-
 import addonHandler
 import api
 import appModuleHandler
+import comtypes
 import controlTypes
 import gui
+import ui
 from NVDAObjects.behaviors import EditableTextWithAutoSelectDetection
 from NVDAObjects.UIA import UIA, UIATextInfo
-import ui
 
 from . import beeps
 from .interface import MSEdgeDiscardAnnouncementsPanel
