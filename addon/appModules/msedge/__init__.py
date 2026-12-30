@@ -11,6 +11,10 @@ import gui
 import ui
 from NVDAObjects.behaviors import EditableTextWithAutoSelectDetection
 from NVDAObjects.UIA import UIA, UIATextInfo
+from UIAHandler import (
+    NotificationProcessing_CurrentThenMostRecent,
+    NotificationProcessing_ImportantMostRecent,
+)
 
 from . import beeps
 from .interface import MSEdgeDiscardAnnouncementsPanel
@@ -99,4 +103,10 @@ class AppModule(appModuleHandler.AppModule):
         if eventConfig.useCustomMessage and eventConfig.customMessage:
             ui.message(eventConfig.customMessage)
             return
-        nextHandler()
+        if kwargs["notificationProcessing"] & NotificationProcessing_ImportantMostRecent:
+            notificationProcessing = (
+                kwargs.pop("notificationProcessing") ^ NotificationProcessing_ImportantMostRecent
+            ) | NotificationProcessing_CurrentThenMostRecent
+        obj.event_UIA_notification(
+            activityId=activityId, notificationProcessing=notificationProcessing, **kwargs
+        )
