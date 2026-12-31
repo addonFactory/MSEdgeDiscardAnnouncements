@@ -1,7 +1,8 @@
-import addonHandler
-import gui
 import os.path
 import sys
+
+import addonHandler
+import gui
 import wx
 
 addon = addonHandler.getCodeAddon()

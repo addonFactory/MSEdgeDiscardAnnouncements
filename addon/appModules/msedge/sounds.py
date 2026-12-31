@@ -7,8 +7,8 @@ import os
 import threading
 import wave
 
-from logHandler import log
 import nvwave
+from logHandler import log
 
 SAMPLE_TYPES = {8: "B", 16: "h", 32: "i"}
 
